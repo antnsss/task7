@@ -15,17 +15,17 @@ export default function CreateNewsPage() {
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
-  if (!user) return <Typography sx={{ mt: 4 }}>You must be logged in to create news.</Typography>;
+  if (!user) return <Typography sx={{ mt: 4 }}>ти маєш бути зареєстрований.</Typography>;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!title || !content) {
-      setErrorMsg('Please fill in all fields');
+      setErrorMsg('заповни всі поля');
       return;
     }
 
-    // Вставка новини з author_id = user.id
+   
     const { data, error } = await supabase.from('news').insert([
       { title, content, author_id: user.id }
     ]);
@@ -35,11 +35,10 @@ export default function CreateNewsPage() {
       return;
     }
 
-    setSuccessMsg('News created successfully!');
+    setSuccessMsg('новини створені!');
     setTitle('');
     setContent('');
 
-    // Після успіху редірект на список новин
     router.push('/news');
   };
 

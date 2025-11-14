@@ -11,20 +11,20 @@ export default function Navbar() {
     <AppBar position="static">
       <Toolbar>
         <Typography variant="h6" sx={{ flexGrow: 1 }}>
-          News Portal
+          Новосний портал
         </Typography>
 
         <Button color="inherit" component={Link} href="/news">
-          News
+          Новини
         </Button>
 
         {!user && (
           <>
             <Button color="inherit" component={Link} href="/auth/login">
-              Login
+              Логін
             </Button>
             <Button color="inherit" component={Link} href="/auth/signup">
-              Signup
+              Регістр
             </Button>
           </>
         )}
@@ -32,10 +32,10 @@ export default function Navbar() {
         {user && (
           <>
             <Button color="inherit" component={Link} href="/news/create">
-              Create News
+              Створити новину
             </Button>
             <Button color="inherit" onClick={() => logout()}>
-              Logout
+              Вийти
             </Button>
           </>
         )}

@@ -9,6 +9,14 @@ interface AuthContextType {
   signup: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
 }
+const [role, setRole] = useState<string>('guest');
+
+useEffect(() => {
+  supabase.auth.getUser().then(({ data }) => {
+    setRole(data.user?.app_metadata?.role ?? 'guest');
+  });
+}, []);
+
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
