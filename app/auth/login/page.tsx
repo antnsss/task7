@@ -1,12 +1,13 @@
 'use client';
+
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '../../../context/AuthContext';
 import { Container, Typography, TextField, Button, Alert } from '@mui/material';
+import { useAuth } from '../../../context/AuthContext';
 
 export default function LoginPage() {
-  const { login } = useAuth();
   const router = useRouter();
+  const { login } = useAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -16,9 +17,9 @@ export default function LoginPage() {
     e.preventDefault();
     try {
       await login(email, password);
-      router.push('/news'); // Перенаправляємо після успішного логіну
-    } catch (error: any) {
-      setErrorMsg(error.message);
+      router.push('/news');
+    } catch (err: any) {
+      setErrorMsg(err.message);
     }
   };
 
@@ -27,10 +28,13 @@ export default function LoginPage() {
       <Typography variant="h4" gutterBottom>
         Login
       </Typography>
-      {errorMsg && <Alert severity="error">{errorMsg}</Alert>}
+
+      {errorMsg && <Alert severity="error" sx={{ mb: 2 }}>{errorMsg}</Alert>}
+
       <form onSubmit={handleSubmit}>
         <TextField
           label="Email"
+          type="email"
           fullWidth
           sx={{ mb: 2 }}
           value={email}
@@ -44,7 +48,7 @@ export default function LoginPage() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <Button type="submit" variant="contained" fullWidth>
+        <Button type="submit" variant="contained">
           Login
         </Button>
       </form>
